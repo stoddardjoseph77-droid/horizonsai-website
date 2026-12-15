@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FooterSignup } from "@/components/HzChrome";
+import SignupForm from "@/components/SignupForm";
 import Script from "next/script";
 import { CommercialSchema } from "@/components/StructuredData";
 import { CRE_FAQ } from "@/lib/constants";
@@ -376,6 +378,12 @@ export default function HomePage() {
   </section>
 
 
+  <section className="nl-band" id="newsletter">
+    <div className="wrap nl-band-in">
+      <SignupForm placement="homepage" />
+    </div>
+  </section>
+
   <section className="sec" id="compare">
     <div className="wrap">
       <div className="sec-head"><span className="sec-n">05 / Why us</span><span className="sec-r"></span></div>
@@ -458,11 +466,12 @@ export default function HomePage() {
   <span className="talk-t">See what’s moving in <em>your markets</em>.</span>
   <a className="talk-b" href="/book-a-call">Let’s talk</a>
 </div>
+<FooterSignup />
 <footer className="ftr">
   <div className="wrap">
     <div className="ftr-in">
       <p className="label label-q">HorizonsAI · Commercial Real Estate Intelligence</p>
-      <div className="ftr-l"><a href="#process">Process</a><a href="#benefits">What it means</a><a href="/how-we-find-deals">What we see</a><a href="#delivery">What you get</a><a href="#compare">Why us</a><a href="#faq">Questions</a></div>
+      <div className="ftr-l"><a href="#process">Process</a><a href="#benefits">What it means</a><a href="/how-we-find-deals">What we see</a><a href="#delivery">What you get</a><a href="#compare">Why us</a><a href="#faq">Questions</a><a href="/deals">Free deals newsletter</a><a href="/insights">Insights</a></div>
     </div>
     <div className="ftr-c">
       <a href="mailto:joey@horizonsai.co">joey@horizonsai.co</a>

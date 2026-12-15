@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import "./nl.css";
+import SignupSlideIn from "@/components/SignupSlideIn";
 import HydrationGate from "@/components/HydrationGate";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { OrganizationSchema } from "@/components/StructuredData";
@@ -73,6 +75,7 @@ export default function RootLayout({
         <PostHogProvider>
           <HydrationGate />
           {children}
+          <SignupSlideIn />
         </PostHogProvider>
       </body>
     </html>

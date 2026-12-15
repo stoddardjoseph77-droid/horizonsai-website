@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FooterSignup } from "@/components/HzChrome";
 import { Suspense } from "react";
 import BookingConfirmed from "@/components/BookingConfirmed";
 import "../hz.css";
@@ -88,6 +89,7 @@ export default function ThankYouPage() {
   </section>
 </main>
 
+<FooterSignup />
 <footer className="ftr">
   <div className="wrap">
     <div className="ftr-in">

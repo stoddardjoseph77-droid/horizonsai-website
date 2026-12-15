@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FooterSignup } from "@/components/HzChrome";
 import Script from "next/script";
 import { SignalsSchema } from "@/components/StructuredData";
 import "../hz.css";
@@ -161,6 +162,7 @@ export default function Page() {
   </section>
 </main>
 
+<FooterSignup />
 <footer className="ftr">
   <div className="wrap">
     <div className="ftr-in">
