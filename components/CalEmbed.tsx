@@ -1,7 +1,7 @@
 "use client";
 
 import Cal, { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const CAL_LINK = "joey-stoddard-iy7cjz/30-minute-exploration-call";
@@ -43,8 +43,35 @@ function extractBookingDetails(data: unknown): { name?: string; date?: string; u
   return { name, date, uid };
 }
 
+/* Booking context from the newsletter: ?deal=<slug>&source=<placement>.
+   Cal stores metadata[...] on the booking, and utm_* in its tracking
+   fields, so Joey can see which deal or placement the call came from.
+   A visitor who signed up gets their email filled in. */
+function bookingConfig(): Record<string, string> {
+  const cfg: Record<string, string> = { layout: "month_view", theme: "light" };
+  if (typeof window === "undefined") return cfg;
+  const q = new URLSearchParams(window.location.search);
+  const clean = (v: string | null) => (v || "").replace(/[^\w-]/g, "").slice(0, 80);
+  const deal = clean(q.get("deal"));
+  const source = clean(q.get("source") || q.get("utm_source"));
+  if (deal) cfg["metadata[deal]"] = deal;
+  if (source) cfg["metadata[source]"] = source;
+  if (source) cfg.utm_source = source;
+  if (deal) cfg.utm_content = deal;
+  if (q.get("utm_campaign")) cfg.utm_campaign = clean(q.get("utm_campaign"));
+  try {
+    const email = localStorage.getItem("hz_email");
+    if (email) cfg.email = email;
+  } catch {
+    /* storage blocked */
+  }
+  return cfg;
+}
+
 export default function CalEmbed() {
   const router = useRouter();
+  const [config, setConfig] = useState<Record<string, string> | null>(null);
+  useEffect(() => setConfig(bookingConfig()), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -98,12 +125,14 @@ export default function CalEmbed() {
   // The official embed posts its content height back to the host and resizes
   // itself, so we don't pin a height — that was the source of the clipped
   // form / floating Back-Confirm footer with the raw iframe.
+  if (!config) return <div style={{ minHeight: 480 }} aria-busy="true" />;
+
   return (
     <Cal
       namespace={NAMESPACE}
       calLink={CAL_LINK}
       style={{ width: "100%", height: "auto", overflow: "hidden" }}
-      config={{ layout: "month_view", theme: "light" }}
+      config={config}
     />
   );
 }
