@@ -38,10 +38,11 @@ export function FooterSignup() {
   );
 }
 
-export function HzFooter() {
+/** signup={false} on pages that already have a form, so it does not repeat. */
+export function HzFooter({ signup = true }: { signup?: boolean }) {
   return (
     <>
-      <FooterSignup />
+      {signup && <FooterSignup />}
       <footer className="ftr">
         <div className="wrap">
           <div className="ftr-in">

@@ -57,7 +57,7 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
       </main>
-      <HzFooter />
+      <HzFooter signup={false} />
     </div>
   );
 }

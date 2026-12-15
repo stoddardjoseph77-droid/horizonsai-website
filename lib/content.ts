@@ -2,38 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 
-/* Deals and insights live as files in /content, read at build time.
-   Add a deal: copy a file in content/deals/ and change the fields.
-   Add an insight: copy a file in content/insights/ (markdown with a
-   front-matter block). See content/README.md. */
+/* Insights live as markdown files in /content/insights, read at build
+   time. See content/README.md. */
 
 const ROOT = path.join(process.cwd(), "content");
-
-export type DealStatus = "available" | "under-review" | "gone";
-
-export type Deal = {
-  slug: string;
-  title: string;
-  assetClass: string;
-  region: string;
-  state: string;
-  location: string;
-  /** Optional exact address. Leave empty to show only the location. */
-  address?: string;
-  size: string;
-  yearBuilt?: string;
-  estValue?: string;
-  ownerSignal: string;
-  whyInteresting: string;
-  keyFacts?: string[];
-  /** Path under /public, e.g. /deals/midwest-48-unit.jpg */
-  photo?: string;
-  photoAlt?: string;
-  issueDate: string;
-  status: DealStatus;
-  /** Sample deals show a "Sample" badge and are left out of /deals/all. */
-  sample?: boolean;
-};
 
 export type Insight = {
   slug: string;
@@ -47,10 +19,6 @@ export type Insight = {
   html: string;
 };
 
-/* Owner fields are never part of a deal. If someone adds one to a deal file
-   by mistake, the build stops instead of shipping it in the page. */
-const FORBIDDEN = /owner(name|entity|phone|email|contact)|^(phone|email|contact)$/i;
-
 function readDir(dir: string, ext: string) {
   const full = path.join(ROOT, dir);
   if (!fs.existsSync(full)) return [];
@@ -58,27 +26,6 @@ function readDir(dir: string, ext: string) {
     .readdirSync(full)
     .filter((f) => f.endsWith(ext) && !f.startsWith("_"))
     .map((f) => ({ file: f, text: fs.readFileSync(path.join(full, f), "utf8") }));
-}
-
-export function getDeals(): Deal[] {
-  return readDir("deals", ".json")
-    .map(({ file, text }) => {
-      const d = JSON.parse(text) as Deal & Record<string, unknown>;
-      for (const k of Object.keys(d)) {
-        if (FORBIDDEN.test(k)) {
-          throw new Error(`content/deals/${file}: field "${k}" looks like owner data. Owner data must not be in deal files.`);
-        }
-      }
-      if (!d.slug || d.slug !== file.replace(/\.json$/, "")) {
-        throw new Error(`content/deals/${file}: slug must match the file name.`);
-      }
-      return d as Deal;
-    })
-    .sort((a, b) => b.issueDate.localeCompare(a.issueDate));
-}
-
-export function getDeal(slug: string) {
-  return getDeals().find((d) => d.slug === slug);
 }
 
 function parseFrontMatter(text: string) {

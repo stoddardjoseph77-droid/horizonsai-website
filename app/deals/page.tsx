@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import SignupForm from "@/components/SignupForm";
-import NlDealCard from "@/components/NlDealCard";
 import { HzHeader, HzFooter } from "@/components/HzChrome";
-import { getDeals } from "@/lib/content";
 import "../hz.css";
 
 const TITLE = "Off-Market CRE Deals, Matched to Your Buy Box | HorizonsAI";
@@ -24,11 +22,6 @@ export const metadata: Metadata = {
 };
 
 export default function DealsPage() {
-  const deals = getDeals();
-  // The sample card shows the format. Once real deals exist, show the newest real one.
-  const feature = deals.find((d) => !d.sample && d.status !== "gone") || deals.find((d) => d.sample);
-  const realCount = deals.filter((d) => !d.sample).length;
-
   return (
     <div className="hz">
       <HzHeader active="deals" />
@@ -65,26 +58,27 @@ export default function DealsPage() {
           </div>
         </section>
 
-        {feature && (
-          <section className="sec sec-auto">
-            <div className="wrap">
-              <div className="sec-head">
-                <span className="sec-n">{feature.sample ? "What a deal looks like" : "Latest deal"}</span>
-                <span className="sec-r"></span>
-              </div>
-              <div className="dc-list" style={{ maxWidth: 460 }}>
-                <NlDealCard deal={feature} />
-              </div>
-              {realCount > 1 && (
-                <p style={{ marginTop: 20 }}>
-                  <a href="/deals/all">See all current deals &rarr;</a>
-                </p>
-              )}
+        <section className="sec sec-auto">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="sec-n">What a deal looks like</span>
+              <span className="sec-r"></span>
             </div>
-          </section>
-        )}
+            {/* Format example from the newsletter brief, not a real property. */}
+            <div className="dc">
+              <div className="bdg-row">
+                <span className="bdg bdg-sample">Example</span>
+                <span className="bdg">Multifamily</span>
+                <span className="bdg">Midwest</span>
+              </div>
+              <h2 className="dc-t">48-Unit Multifamily, Held 22 Years</h2>
+              <p className="dc-m">Ohio · 48 units · 42,000 SF · Built 1978</p>
+              <p className="dc-s">Long hold (22 yrs) · Loan matures Q2 2027</p>
+            </div>
+          </div>
+        </section>
       </main>
-      <HzFooter />
+      <HzFooter signup={false} />
     </div>
   );
 }

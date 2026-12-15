@@ -41,7 +41,6 @@ export type Placement =
   | "footer"
   | "deals-page"
   | "slide-in"
-  | "deal-page"
   | "insight-page";
 
 export type BuyBoxGroup =

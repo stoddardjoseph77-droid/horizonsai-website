@@ -51,7 +51,7 @@ export default function InsightsPage() {
           </div>
         </section>
       </main>
-      <HzFooter />
+      <HzFooter signup={false} />
     </div>
   );
 }

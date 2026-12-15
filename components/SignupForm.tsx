@@ -19,7 +19,7 @@ type Props = {
   placement: Placement;
   /** full: eyebrow, headline, subhead and proof line. compact: one line of copy. */
   variant?: "full" | "compact";
-  /** Replaces the Step 1 headline (deal and insight pages). */
+  /** Replaces the Step 1 headline (insight pages). */
   headline?: string;
   /** Hides the Step 1 subhead. */
   hideSub?: boolean;
