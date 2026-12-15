@@ -73,18 +73,19 @@
 /* ── slide-in ─────────────────────────── */
 .hz.nl-slide{
   position:fixed;z-index:80;right:20px;bottom:20px;width:min(400px,calc(100vw - 40px));
-  max-height:calc(100vh - 40px);overflow:auto;
+  max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden;
   background:var(--paper);border:1px solid var(--rule);box-shadow:0 18px 50px rgba(11,27,61,.16);
-  padding:26px 24px 22px;animation:nl-in .35s cubic-bezier(.2,.7,.2,1);
+  animation:nl-in .35s cubic-bezier(.2,.7,.2,1);
 }
+.nl-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:26px 24px 22px}
 .nl-slide .nl-hc{padding-right:28px}
-.nl-x{position:absolute;top:10px;right:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
-  background:none;border:0;color:var(--ink-3);cursor:pointer}
+.nl-x{position:absolute;z-index:1;top:10px;right:14px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:0;color:var(--ink-3);cursor:pointer}
 .nl-x:hover{color:var(--ink)}
 @keyframes nl-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:760px){
-  .hz.nl-slide{left:0;right:0;bottom:0;width:100%;max-height:40vh;max-height:40dvh;border-left:0;border-right:0;border-bottom:0;
-    padding:20px 18px calc(16px + env(safe-area-inset-bottom,0px))}
+  .hz.nl-slide{left:0;right:0;bottom:0;width:100%;max-height:40vh;max-height:40dvh;border-left:0;border-right:0;border-bottom:0}
+  .nl-scroll{padding:20px 18px calc(16px + env(safe-area-inset-bottom,0px))}
   .nl-slide .nl-sub{display:none}
   .nl-slide .nl-hc{font-size:1.22rem}
   .nl-slide .nl-f-name{display:none}
@@ -159,4 +160,13 @@
 .art-cta p{font-size:16px;max-width:44ch}
 .draft-note{background:#FFF7E6;border:1px solid var(--bronze);padding:10px 14px;font-size:14px;margin-bottom:18px}
 /* keep the desktop slide-in clear of the homepage "Let's talk" bar */
-@media (min-width:761px){body:has(.talk.up) .hz.nl-slide{bottom:92px}}
+@media (min-width:761px){
+  body:has(.talk.up) .hz.nl-slide{bottom:92px;max-height:calc(100vh - 112px)}
+  /* Step 2 is the tallest state: tighten it so it fits a laptop screen */
+  .nl-slide .nl-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .nl-slide .nl-grid label{font-size:.56rem;letter-spacing:.1em;white-space:nowrap}
+  .nl-slide form{gap:11px}
+  .nl-slide .nl-chip-row{gap:6px}
+  .nl-slide .nl-chip{min-height:34px;padding:0 10px;font-size:13px}
+  .nl-slide textarea{min-height:46px;height:46px}
+}

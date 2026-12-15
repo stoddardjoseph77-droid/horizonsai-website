@@ -44,6 +44,7 @@ export default function SignupSlideIn() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const shown = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const blocked = BLOCKED.some((re) => re.test(pathname));
@@ -57,6 +58,8 @@ export default function SignupSlideIn() {
       wantOpen = true;
       if (shown.current || !eligible()) return cleanup();
       if (inlineFormVisible()) return; // retried on the next scroll
+      // Pages without the site styles (the 404 page) would show it unstyled.
+      if (!getComputedStyle(document.documentElement).getPropertyValue("--ink")) return cleanup();
       shown.current = true;
       try {
         localStorage.setItem(LS.slideSeenAt, String(Date.now()));
@@ -90,6 +93,26 @@ export default function SignupSlideIn() {
     if (blocked && open) setOpen(false);
   }, [blocked, open]);
 
+  // While an inline form is on screen, tuck an unused popup away so it does
+  // not cover that form. One the visitor is filling in stays put.
+  useEffect(() => {
+    if (!open) return;
+    const sync = () => {
+      const card = cardRef.current;
+      const unused =
+        !!card && !!card.querySelector("input[name=email]") && !card.contains(document.activeElement);
+      if (unused && readLS(LS.subscribed) === "1") return setOpen(false); // signed up inline
+      setTucked(unused && inlineFormVisible());
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -116,7 +139,9 @@ export default function SignupSlideIn() {
     <div
       ref={cardRef}
       className="hz nl-slide"
+      style={tucked ? { display: "none" } : undefined}
       data-hz-slide
+      data-lenis-prevent
       role="dialog"
       aria-modal="false"
       aria-label="Off-market deals newsletter"
@@ -126,7 +151,10 @@ export default function SignupSlideIn() {
           <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       </button>
-      <SignupForm placement="slide-in" variant="compact" as="h2" onComplete={() => setDone(true)} />
+      {/* Only this part scrolls, so the close button is always in reach. */}
+      <div className="nl-scroll">
+        <SignupForm placement="slide-in" variant="compact" as="h2" onComplete={() => setDone(true)} />
+      </div>
     </div>
   );
 }

@@ -87,7 +87,7 @@ export default function SignupForm({
   async function submitEmail(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
-    const em = email.trim();
+    const em = email.trim().toLowerCase();
     if (!EMAIL_RE.test(em)) {
       setError("Enter a valid email address.");
       emailRef.current?.focus();
