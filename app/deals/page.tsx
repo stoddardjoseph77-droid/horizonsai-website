@@ -74,6 +74,27 @@ export default function DealsPage() {
               <h2 className="dc-t">48-Unit Multifamily, Held 22 Years</h2>
               <p className="dc-m">Ohio · 48 units · 42,000 SF · Built 1978</p>
               <p className="dc-s">Long hold (22 yrs) · Loan matures Q2 2027</p>
+              <details className="dc-x">
+                <summary>
+                  <span className="dc-open">See full details</span>
+                  <span className="dc-close">Hide details</span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                    <path d="M6 1v10M1.5 6.5L6 11l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </summary>
+                <dl>
+                  <div><dt>Estimated value</dt><dd>~$4.5M–$5.2M</dd></div>
+                  <div><dt>Land</dt><dd>2.1 acres</dd></div>
+                  <div><dt>Building</dt><dd>48 units, 42,000 SF</dd></div>
+                  <div><dt>Year built</dt><dd>1978</dd></div>
+                  <div><dt>Owner</dt><dd>Held for 22 years</dd></div>
+                  <div><dt>Loan</dt><dd>Comes due Q2 2027</dd></div>
+                </dl>
+                <p className="dc-why">
+                  <b>Why it&rsquo;s interesting</b>
+                  The owner has held this property for 22 years, and the loan comes due in Q2 2027.
+                </p>
+              </details>
             </div>
           </div>
         </section>

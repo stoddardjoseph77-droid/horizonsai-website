@@ -112,6 +112,20 @@
 .dc-m{font-size:14px;color:var(--ink-2)}
 .dc-s{font-size:14px;color:var(--ink);border-top:1px solid var(--rule-soft);padding-top:10px}
 
+.dc-x summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-d)}
+.dc-x summary::-webkit-details-marker{display:none}
+.dc-x summary:hover{color:var(--ink)}
+.dc-x summary:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.dc-x svg{transition:transform .2s}
+.dc-x[open] svg{transform:rotate(180deg)}
+.dc-close,.dc-x[open] .dc-open{display:none}
+.dc-x[open] .dc-close{display:inline}
+.dc-x dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:6px 0 0;padding-top:16px;border-top:1px solid var(--rule-soft)}
+.dc-x dt{font-size:13px;color:var(--ink-3)}
+.dc-x dd{margin:2px 0 0;font-size:15px}
+.dc-why{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-soft);font-size:15px;color:var(--ink-2)}
+.dc-why b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
 /* ── badges ───────────────────────────── */
 .bdg-row{display:flex;flex-wrap:wrap;gap:8px}
 .bdg{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--rule);color:var(--ink-2);background:var(--concrete)}
